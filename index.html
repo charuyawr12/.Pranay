@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Pranay ♡</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fce4ec; 
+            --env-red: #c0392b; /* Deep Premium Red */
+            --env-red-dark: #962d22;
+            --paper-light: #fffde7;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: var(--bg-color);
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* 1. BACKGROUND: Fixed Tiny Hearts */
+        .static-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 12px;
+            opacity: 0.5;
+        }
+
+        /* 2. POSITIONING: Lowering the envelope slightly */
+        .container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 80px; /* Moves everything down */
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            width: 320px;
+            height: 200px;
+            transition: transform 0.3s ease;
+        }
+
+        /* 3. ENVELOPE GRAPHICS: Added depth and interior shadow */
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background-color: var(--env-red);
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        /* This creates the "inside" look */
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.15); /* Interior shadow */
+            z-index: 1;
+        }
+
+        .flap {
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 110px solid var(--env-red-dark);
+            transform-origin: top;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 4;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.2));
+        }
+
+        .heart-seal {
+            position: absolute;
+            top: 85px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            font-size: 28px;
+            transition: 0.4s;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+
+        .by-charu {
+            position: absolute;
+            bottom: 8px;
+            right: 12px;
+            font-size: 9px;
+            color: rgba(255,255,255,0.7);
+            z-index: 5;
+            font-weight: 300;
+        }
+
+        /* 4. THE PAPER: Sized perfectly, not too big */
+        .letter {
+            position: absolute;
+            bottom: 10px;
+            left: 15px;
+            width: 290px;
+            height: 180px;
+            background: var(--paper-light);
+            padding: 20px;
+            text-align: center;
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1; /* Starts inside */
+            border-radius: 5px;
+            box-sizing: border-box;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            opacity: 0;
+        }
+
+        .letter p {
+            font-family: 'Dancing Script', cursive;
+            font-size: 14px;
+            color: #333;
+            line-height: 1.4;
+            margin-top: 10px;
+        }
+
+        /* OPEN STATE: Smooth "Small-to-Big" Pop */
+        .envelope-wrapper.open .flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-wrapper.open .heart-seal {
+            opacity: 0;
+            transform: translateX(-50%) scale(0);
+        }
+
+        .envelope-wrapper.open .letter {
+            transform: translateY(-140px); /* Just enough to show, not cover screen */
+            z-index: 5;
+            opacity: 1;
+            height: 240px; /* Fixed height for pro look */
+        }
+
+        /* 5. TEXT ANIMATION: Small to Big Reveal */
+        .love-text {
+            margin-top: 30px;
+            font-size: 24px;
+            color: var(--env-red);
+            font-weight: bold;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .show-love {
+            opacity: 1 !important;
+            transform: scale(1.2) !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="static-hearts" id="heartContainer"></div>
+
+    <div class="container">
+        <div class="envelope-wrapper" id="wrapper">
+            <div class="flap"></div>
+            <div class="heart-seal">❤️</div>
+            <div class="letter">
+                <div style="font-size: 25px;">💐</div>
+                <h2 style="color: #c0392b; font-size: 16px; margin: 5px 0;">For Pranay ❤️</h2>
+                <p>
+                    So this is a love letter for you bcz mai dikhati ny but yes I do love you very much 
+Teko ny pta how much I'm happy to have you in my life . Tu bohot accha h bass maybe mai kabhi acchi nhi houngi tere liye . Yarrrrr sorry for all gali galoch Tu deserve bhi krta h bkl jo hai  Itni cringe harkat ajtak kisi ke liye ny ki but chlo apke liye kr hi lete bass Tu jana mt baaki Or kya bolu  ily
+                </p>
+            </div>
+            <div class="envelope">
+                <div class="by-charu">By charu</div>
+            </div>
+        </div>
+        <div class="love-text" id="loveMessage">love you ❤️</div>
+    </div>
+
+    <script>
+        // Static heart placement
+        const container = document.getElementById('heartContainer');
+        for (let i = 0; i < 35; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = Math.random() * 100 + 'vh';
+            container.appendChild(heart);
+        }
+
+        const wrapper = document.getElementById('wrapper');
+        const loveMessage = document.getElementById('loveMessage');
+        let openCount = 0;
+
+        wrapper.addEventListener('click', () => {
+            wrapper.classList.toggle('open');
+            if(wrapper.classList.contains('open')) {
+                openCount++;
+                loveMessage.classList.remove('show-love');
+            } else if (openCount > 0) {
+                setTimeout(() => {
+                    loveMessage.classList.add('show-love');
+                }, 400);
+            }
+        });
+    </script>
+</body>
+</html>
